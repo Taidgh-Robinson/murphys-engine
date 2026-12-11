@@ -8,6 +8,9 @@ class Human(BaseAgent):
 
     def step(self):
         print(
-            f"My name is {self.base_attributes.name} I have a uuid of {self.base_attributes.id} and I am {self.age} years old"
+            str(self)
         )
         self.age += 1
+
+    def __str__(self):
+        return f"[{self.base_attributes.id}] name: {self.base_attributes.name} age: {self.age}"
