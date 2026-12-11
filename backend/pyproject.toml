@@ -13,8 +13,12 @@ dependencies = [
     "uvicorn[standard]>=0.56.0",
 ]
 
+[tool.uv.build-backend]
+module-name = "world_engine"
+module-root = ""
+
 [project.scripts]
-murphys-engine = "murphys_engine:main"
+murphys-engine = "world_engine.main:main"
 
 [build-system]
 requires = ["uv_build>=0.9.24,<0.10.0"]
