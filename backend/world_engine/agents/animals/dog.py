@@ -1,0 +1,6 @@
+from world_engine.agents.animal import Animal
+
+
+class Dog(Animal):
+    def __init__(self, model, **kwargs):
+        super().__init__(model, "Dog", **kwargs)
