@@ -2,8 +2,8 @@ from mesa import Agent
 
 from world_engine.actions.action import Action
 from world_engine.attributes.base_agent_atr import BaseAgentAtr
-from world_engine.config.logger import logger
 from world_engine.attributes.status_attr import Status
+from world_engine.config.logger import logger
 
 
 class BaseAgent(Agent):
@@ -18,7 +18,7 @@ class BaseAgent(Agent):
         )
         if step_update:
             step_update.execute(self)
-        
+
         action = None
 
         if choose:
