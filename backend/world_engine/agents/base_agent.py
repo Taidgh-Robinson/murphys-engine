@@ -1,8 +1,8 @@
 from mesa import Agent
 
+from world_engine.actions.action import Action
 from world_engine.attributes.base_agent_atr import BaseAgentAtr
 from world_engine.config.logger import logger
-from world_engine.actions.action import Action
 
 
 class BaseAgent(Agent):

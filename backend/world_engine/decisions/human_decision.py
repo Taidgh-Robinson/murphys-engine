@@ -1,8 +1,10 @@
 from __future__ import annotations
+
 import random
+from typing import TYPE_CHECKING
+
 from world_engine.actions.rest import Rest
 from world_engine.config.logger import logger
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from world_engine.agents.human import Human
