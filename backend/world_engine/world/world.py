@@ -21,30 +21,20 @@ class World(Model):
         Cat.create_agents(
             model=self,
             n=4,
-            name=[
-                self.random.choice(["Aja", "Lena"])
-                for _ in range(4)
-            ],
+            name=[self.random.choice(["Aja", "Lena"]) for _ in range(4)],
         )
 
         Cat.create_agents(
             model=self,
             n=4,
-            name=[
-                self.random.choice(["Aja", "Lena"])
-                for _ in range(4)
-            ],
+            name=[self.random.choice(["Aja", "Lena"]) for _ in range(4)],
         )
 
         Dog.create_agents(
             model=self,
             n=4,
-            name=[
-                self.random.choice(["Rosa", "Rita"])
-                for _ in range(4)
-            ],
+            name=[self.random.choice(["Rosa", "Rita"]) for _ in range(4)],
         )
-
 
     def step(self):
         self.agents.shuffle_do("step")
