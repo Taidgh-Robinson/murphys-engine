@@ -3,12 +3,14 @@ from mesa import Agent
 from world_engine.actions.action import Action
 from world_engine.attributes.base_agent_atr import BaseAgentAtr
 from world_engine.config.logger import logger
+from world_engine.attributes.status_attr import Status
 
 
 class BaseAgent(Agent):
     def __init__(self, model, name):
         super().__init__(model)
         self.base_attributes = BaseAgentAtr(name=name)
+        self.status: Status = Status()
 
     def step(self, step_update=None, choose=None):
         logger.info(
@@ -16,6 +18,9 @@ class BaseAgent(Agent):
         )
         if step_update:
             step_update.execute(self)
+        
+        action = None
+
         if choose:
             action: Action = choose(self)
         if action and action.can_execute(agent=self):
