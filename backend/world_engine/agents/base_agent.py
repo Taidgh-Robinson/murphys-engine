@@ -3,6 +3,7 @@ from mesa import Agent
 from world_engine.actions.action import Action
 from world_engine.attributes.base_agent_atr import BaseAgentAtr
 from world_engine.attributes.status_attr import Status
+from world_engine.attributes.travel_attr import TravelAttr
 from world_engine.config.logger import logger
 
 
@@ -11,6 +12,7 @@ class BaseAgent(Agent):
         super().__init__(model)
         self.base_attributes = BaseAgentAtr(name=name)
         self.status: Status = Status()
+        self.travel_attr: TravelAttr = TravelAttr()
 
     def step(self, step_update=None, choose=None):
         logger.info(

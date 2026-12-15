@@ -1,13 +1,14 @@
 from world_engine.actions.action import Action
+from world_engine.attributes.status_attr import Statuses
 
 
 class Walk(Action):
-    def __init__(self, speed=1, dist=2):
+    def __init__(self, speed=1):
         self.speed = speed
-        self.dist = dist
 
     def can_execute(self, agent):
-        return agent.needs.energy < 100
+        return agent.travel_attr.distance > 0
 
     def execute(self, agent):
-        agent.needs.energy = min(100, agent.needs.energy + self.energy_gain)
+        agent.status.status = Statuses.WALKING
+        agent.travel_attr.distance = max(0, agent.travel_attr.distance - self.speed)
