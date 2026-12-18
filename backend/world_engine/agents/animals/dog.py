@@ -5,5 +5,5 @@ class Dog(Animal):
     def __init__(self, model, **kwargs):
         super().__init__(model, "Dog", **kwargs)
 
-    def step(self, step_update=None, choose=None):
-        super().step(step_update=step_update, choose=choose)
+    def step(self, step_update=None):
+        super().step(step_update=step_update)

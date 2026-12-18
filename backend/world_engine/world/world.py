@@ -23,12 +23,13 @@ class World(Model):
             n=4,
             name=[get_cat_name() for _ in range(4)],
         )
-
+        """
         Dog.create_agents(
             model=self,
             n=4,
             name=[get_dog_name() for _ in range(4)],
         )
+        """
 
     def step(self):
         self.agents.shuffle_do("step")
