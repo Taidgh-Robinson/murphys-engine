@@ -1,3 +1,4 @@
+import py_trees
 from mesa import Agent
 
 from world_engine.actions.action import Action
@@ -13,17 +14,15 @@ class BaseAgent(Agent):
         self.base_attributes = BaseAgentAtr(name=name)
         self.status: Status = Status()
         self.travel_attr: TravelAttr = TravelAttr()
+        self.behavior_tree: py_trees.trees.BehaviourTree | None = None
 
-    def step(self, step_update=None, choose=None):
+    def step(self, step_update=None):
         logger.info(
             f"[{self.base_attributes.id}] - {self.base_attributes.name} needs to pick an action"
         )
+
         if step_update:
             step_update.execute(self)
 
-        action = None
-
-        if choose:
-            action: Action = choose(self)
-        if action and action.can_execute(agent=self):
-            action.execute(self)
+        if self.behavior_tree:
+            self.behavior_tree.tick()

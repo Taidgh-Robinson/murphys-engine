@@ -11,14 +11,12 @@ from world_engine.data_loaders.human_name_dl import get_human_name
 class World(Model):
     def __init__(self, rng=None):
         super().__init__(rng=rng)
-        """
         Human.create_agents(
             model=self,
             n=15,
             name=[get_human_name() for _ in range(15)],
             age=[self.random.choice([1, 17, 19, 56]) for _ in range(15)],
         )
-        """
 
         Cat.create_agents(
             model=self,
