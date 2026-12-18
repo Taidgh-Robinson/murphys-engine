@@ -6,11 +6,13 @@ from world_engine.agents.human import Human
 from world_engine.data_loaders.cat_name_dl import get_cat_name
 from world_engine.data_loaders.dog_name_dl import get_dog_name
 from world_engine.data_loaders.human_name_dl import get_human_name
+from world_engine.event_history.event_history import EventHistory
 
 
 class World(Model):
     def __init__(self, rng=None):
         super().__init__(rng=rng)
+        self.event_history = EventHistory()
         Human.create_agents(
             model=self,
             n=15,

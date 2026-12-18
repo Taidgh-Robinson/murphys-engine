@@ -42,6 +42,8 @@ class Walk(py_trees.behaviour.Behaviour):
         logger.info(
             f"Agent [{self.agent.base_attributes.id}] {self.agent.base_attributes.name} will start walking"
         )
+        print("HEREHERE")
+        print(self.agent.model.event_history)
 
         self.agent.status.status = Statuses.WALKING
 
