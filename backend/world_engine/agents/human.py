@@ -1,7 +1,7 @@
 from world_engine.agents.base_agent import BaseAgent
 from world_engine.attributes.needs_attr import NeedsAttr
 from world_engine.constants import MAX_HUMAN_ENERGY
-from world_engine.decisions.human_tree import create_human_tree
+from world_engine.trees.human_tree import create_human_tree
 from world_engine.step_update.human_step_update import HumanStepUpdate
 
 

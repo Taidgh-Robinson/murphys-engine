@@ -1,7 +1,6 @@
 import py_trees
 from mesa import Agent
 
-from world_engine.actions.action import Action
 from world_engine.attributes.base_agent_atr import BaseAgentAtr
 from world_engine.attributes.status_attr import Status
 from world_engine.attributes.travel_attr import TravelAttr

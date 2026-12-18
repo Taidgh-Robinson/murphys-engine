@@ -1,6 +1,6 @@
 from world_engine.agents.animal import Animal
 from world_engine.attributes.needs_attr import NeedsAttr
-from world_engine.decisions.cat_tree import create_cat_tree
+from world_engine.trees.cat_tree import create_cat_tree
 
 
 class Cat(Animal):
