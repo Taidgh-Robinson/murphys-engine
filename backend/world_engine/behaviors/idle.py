@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import py_trees
+
 from world_engine.attributes.status_attr import Statuses
 from world_engine.config.logger import logger
 
