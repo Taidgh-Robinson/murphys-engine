@@ -1,10 +1,8 @@
 from mesa import Model
 
 from world_engine.agents.animals.cat import Cat
-from world_engine.agents.animals.dog import Dog
 from world_engine.agents.human import Human
 from world_engine.data_loaders.cat_name_dl import get_cat_name
-from world_engine.data_loaders.dog_name_dl import get_dog_name
 from world_engine.data_loaders.human_name_dl import get_human_name
 from world_engine.event_history.event_history import EventHistory
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 import py_trees
 
-from world_engine.attributes.status_attr import Statuses
-from world_engine.config.logger import logger
 from world_engine.event_history.event import Event
 
 if TYPE_CHECKING:
