@@ -5,7 +5,9 @@ from typing import TYPE_CHECKING
 import py_trees
 
 from world_engine.attributes.status_attr import Statuses
+from world_engine.behaviors.base_behavior import BaseBehavior
 from world_engine.config.logger import logger
+from world_engine.constants import BehaviorType
 
 if TYPE_CHECKING:
     from world_engine.agents.base_agent import BaseAgent
@@ -28,10 +30,9 @@ class ShouldRest(py_trees.behaviour.Behaviour):
         return py_trees.common.Status.FAILURE
 
 
-class Rest(py_trees.behaviour.Behaviour):
+class Rest(BaseBehavior):
     def __init__(self, agent: BaseAgent, energy_gain: int, sleep_until: int):
-        super().__init__(name="Rest")
-        self.agent = agent
+        super().__init__(name="Rest", agent=agent, behavior_type=BehaviorType.REST)
         self.energy_gain = energy_gain
         self.sleep_until = sleep_until
 
@@ -41,6 +42,7 @@ class Rest(py_trees.behaviour.Behaviour):
         )
 
         self.agent.status.status = Statuses.SLEEPING
+        super().initialise()
 
     def update(self):
         if self.status == py_trees.common.Status.RUNNING:

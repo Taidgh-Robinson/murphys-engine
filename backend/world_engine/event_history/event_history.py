@@ -1,5 +1,6 @@
-from world_engine.event_history.event import Event
 from uuid import UUID
+
+from world_engine.event_history.event import Event
 
 
 class EventHistory:

@@ -1,3 +1,5 @@
+from enum import Enum
+
 # Humans
 MAX_HUMAN_ENERGY = 100
 HUMAN_ENERGY_LOSS_PER_STEP = 5
@@ -12,3 +14,10 @@ CAT_ENERGY_GAIN_PER_SLEEP_STEP = 9
 CAT_SLEEP_TRIGGER = 95
 CAT_SLEEP_UNTIL = 145
 CAT_WALK_SPEED = 1
+
+
+# Typing Enum for behavior types
+class BehaviorType(Enum):
+    WALK = "walk"
+    IDLE = "idle"
+    REST = "rest"
