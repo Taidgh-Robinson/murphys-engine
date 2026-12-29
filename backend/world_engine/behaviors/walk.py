@@ -3,8 +3,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import py_trees
+
 from world_engine.attributes.status_attr import Statuses
+from world_engine.behaviors.base_behavior import BaseBehavior
 from world_engine.config.logger import logger
+from world_engine.enums import BehaviorType
 
 if TYPE_CHECKING:
     from world_engine.agents.base_agent import BaseAgent
@@ -31,10 +34,9 @@ class ShouldWalk(py_trees.behaviour.Behaviour):
         return py_trees.common.Status.FAILURE
 
 
-class Walk(py_trees.behaviour.Behaviour):
+class Walk(BaseBehavior):
     def __init__(self, agent: BaseAgent, speed: int):
-        super().__init__(name="Rest")
-        self.agent = agent
+        super().__init__(name="Walk", agent=agent, behavior_type=BehaviorType.WALK)
         self.speed = speed
 
     def initialise(self):
@@ -43,6 +45,7 @@ class Walk(py_trees.behaviour.Behaviour):
         )
 
         self.agent.status.status = Statuses.WALKING
+        super().initialise()
 
     def update(self):
         if self.status == py_trees.common.Status.RUNNING:
@@ -65,7 +68,7 @@ class Walk(py_trees.behaviour.Behaviour):
 
 def walk_sequence(agent, speed: int):
     return py_trees.composites.Sequence(
-        name="Rest Sequence",
+        name="Walk Sequence",
         memory=True,
         children=[
             ShouldWalk(agent),

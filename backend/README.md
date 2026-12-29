@@ -4,5 +4,5 @@ Seattle Pet Licenses: https://data.seattle.gov/City-Administration/Seattle-Pet-L
 Last Name: https://raw.githubusercontent.com/dominictarr/random-name/master/names.json?utm_source=chatgpt.com 
 First Name: https://raw.githubusercontent.com/dominictarr/random-name/master/first-names.json?utm_source=chatgpt.com
 
-ruff check --select I --fix .
-ruff format .
+uv run ruff check --fix .
+uv run ruff format .
