@@ -4,17 +4,28 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
+from world_engine.enums import BehaviorStatus
+
 if TYPE_CHECKING:
     from uuid import UUID
 
     from world_engine.agents.base_agent import BaseAgent
-    from world_engine.constants import BehaviorType
+    from world_engine.enums import BehaviorType
 
 
 def generate_base_behavior_description(
-    agent: BaseAgent, phrase: str, behavior_type: BehaviorType
+    agent: BaseAgent, phrase: BehaviorStatus.START, behavior_type: BehaviorType
 ):
-    return f"{agent.base_attributes.name} is going to {phrase} {behavior_type.value}"
+
+    match phrase:
+        case BehaviorStatus.START | BehaviorStatus.END:
+            return (
+                f"{agent.base_attributes.name} {phrase.value} {behavior_type.value}ing"
+            )
+        case BehaviorStatus.INT:
+            return f"{agent.base_attributes.name} had their {behavior_type.value} {phrase.value}"
+        case _:
+            return "This case is not yet supported"
 
 
 @dataclass

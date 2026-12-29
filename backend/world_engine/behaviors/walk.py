@@ -7,7 +7,7 @@ import py_trees
 from world_engine.attributes.status_attr import Statuses
 from world_engine.behaviors.base_behavior import BaseBehavior
 from world_engine.config.logger import logger
-from world_engine.constants import BehaviorType
+from world_engine.enums import BehaviorType
 
 if TYPE_CHECKING:
     from world_engine.agents.base_agent import BaseAgent
@@ -68,7 +68,7 @@ class Walk(BaseBehavior):
 
 def walk_sequence(agent, speed: int):
     return py_trees.composites.Sequence(
-        name="Rest Sequence",
+        name="Walk Sequence",
         memory=True,
         children=[
             ShouldWalk(agent),

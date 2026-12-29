@@ -6,6 +6,7 @@ import py_trees
 from py_trees.common import Status as py_trees_status
 
 from world_engine.config.logger import logger
+from world_engine.enums import BehaviorStatus
 from world_engine.event_history.event import generate_behavior_event
 
 if TYPE_CHECKING:
@@ -22,7 +23,9 @@ class BaseBehavior(py_trees.behaviour.Behaviour):
         self.start_event_id: UUID | None = None
 
     def initialise(self):
-        event = generate_behavior_event(self.agent, self.behavior_type, "started", None)
+        event = generate_behavior_event(
+            self.agent, self.behavior_type, BehaviorStatus.START, None
+        )
         self.start_event_id = event.id
         self.agent.model.event_history.add_event(event)
 
@@ -33,13 +36,19 @@ class BaseBehavior(py_trees.behaviour.Behaviour):
         match new_status:
             case py_trees_status.SUCCESS:
                 event = generate_behavior_event(
-                    self.agent, self.behavior_type, "ended", self.start_event_id
+                    self.agent,
+                    self.behavior_type,
+                    BehaviorStatus.END,
+                    self.start_event_id,
                 )
                 self.start_event_id = None
                 self.agent.model.event_history.add_event(event)
             case py_trees_status.INVALID:
                 event = generate_behavior_event(
-                    self.agent, self.behavior_type, "interrupted", self.start_event_id
+                    self.agent,
+                    self.behavior_type,
+                    BehaviorStatus.INT,
+                    self.start_event_id,
                 )
                 self.start_event_id = None
                 self.agent.model.event_history.add_event(event)
